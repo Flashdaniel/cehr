@@ -8,5 +8,5 @@ export const inter = Inter({
 });
 
 export const ibmPlexMono = IBM_Plex_Mono({
-  weight: ["700"],
+  weight: ["400", "700"],
 });

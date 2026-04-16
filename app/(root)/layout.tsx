@@ -149,7 +149,17 @@ function Footer() {
         <footer className="footer border-t border-[#94A3B8]/20 px-4 py-10 sm:footer-horizontal text-base-content">
           <aside>
             <p className="leading-[22.75px] text-[#94A3B8] mb-4">
-              © {new Date().getFullYear()} CEHR. All rights reserved
+              © {new Date().getFullYear()} CEHR. All rights reserved. Built for
+              <span className="ml-1 inline-flex">
+                Nigeria.
+                <Image
+                  src="/icons/ng.png"
+                  alt="none"
+                  width={24}
+                  height={24}
+                  className="inline-block ml-2"
+                />
+              </span>
             </p>
           </aside>
           <div className="flex gap-6 max-w-304 mx-auto justify-between">

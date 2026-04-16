@@ -22,8 +22,14 @@ const CTASection = () => {
           CEHR.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <PrimaryLinkButton href="/">Request a Demo</PrimaryLinkButton>
-          <SecondaryLinkButton href="/" icon={<Download className="w-5 h-5" />}>
+          <PrimaryLinkButton href="/" className="w-full md:w-fit">
+            Request a Demo
+          </PrimaryLinkButton>
+          <SecondaryLinkButton
+            href="/"
+            icon={<Download className="w-5 h-5" />}
+            className="w-full md:w-fit"
+          >
             Download Overview PDF
           </SecondaryLinkButton>
         </div>

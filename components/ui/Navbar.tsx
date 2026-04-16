@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PrimaryLinkButton from "./PrimaryLinkButton";
 import SecondaryLinkButton from "./SecondaryLinkButton";
+import { usePathname } from "next/navigation";
 
 type Pages = {
   name: string;
@@ -11,7 +12,7 @@ type Pages = {
 };
 
 const pages: Pages[] = [
-  { name: "Platform", href: "/" },
+  { name: "Platform", href: "/platform" },
   { name: "For Providers", href: "/" },
   { name: "For Patients", href: "/" },
   { name: "Public Health", href: "/" },
@@ -19,6 +20,10 @@ const pages: Pages[] = [
 ];
 
 function Navbar() {
+  const pathname = usePathname();
+
+  const hasPathname = ["/platform"].includes(pathname);
+
   // Function to close drawer when a link is clicked
   const closeDrawer = () => {
     const checkbox = document.getElementById(
@@ -30,14 +35,16 @@ function Navbar() {
   return (
     <>
       {/* Navbar - Sticky, positioned outside drawer */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0D1140] w-full">
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 ${hasPathname ? "bg-[#F8F6FF]" : "bg-[#0D1140]"} w-full`}
+      >
         <div className="mx-auto max-w-304 px-4">
-          <div className="navbar justify-between shadow-sm px-0">
+          <div className="navbar justify-between px-0">
             <div className="flex">
               {/* 2. Menu Button (Hidden on Desktop) */}
               <label
                 htmlFor="mobile-drawer"
-                className="btn btn-ghost hover:bg-transparent lg:hidden text-white px-0 mr-4"
+                className={`btn btn-ghost hover:bg-transparent lg:hidden ${hasPathname ? "text-[#535353]" : "text-white"} px-0 mr-4`}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -58,7 +65,7 @@ function Navbar() {
 
               <Link href="/">
                 <Image
-                  src="/cehr-logo.svg"
+                  src={`${hasPathname ? "/cehr-logo-2.svg" : "/cehr-logo.svg"}`}
                   alt="CEHR Logo"
                   width={103}
                   height={37}
@@ -66,11 +73,20 @@ function Navbar() {
               </Link>
             </div>
 
-            <div className=" hidden lg:flex">
-              <ul className="menu menu-horizontal px-1 text-white">
+            <div className="hidden lg:flex">
+              <ul
+                className={`menu menu-horizontal px-1 ${hasPathname ? "text-[#535353]" : "text-white"}`}
+              >
                 {pages.map((page) => (
                   <li key={page.name}>
-                    <Link className="text-[16px]" href={page.href}>
+                    <Link
+                      className={`text-[16px] rounded-lg transition-colors duration-200 ${
+                        hasPathname
+                          ? "hover:bg-[#535353]/10"
+                          : "hover:bg-white/10"
+                      }`}
+                      href={page.href}
+                    >
                       {page.name}
                     </Link>
                   </li>
@@ -79,7 +95,11 @@ function Navbar() {
             </div>
 
             <div className="flex gap-3">
-              <SecondaryLinkButton href="/" className="flex">
+              <SecondaryLinkButton
+                href="/"
+                variant={hasPathname}
+                className="flex"
+              >
                 Request Demo
               </SecondaryLinkButton>
               <PrimaryLinkButton href="/" className="hidden sm:flex">
@@ -107,12 +127,14 @@ function Navbar() {
           ></label>
 
           {/* min-h-full ensures it spans the whole height */}
-          <ul className="menu p-4 sm:p-6 w-64 sm:w-80 min-h-full bg-[#0D1140] text-white text-sm sm:text-lg">
+          <ul
+            className={`menu p-4 sm:p-6 w-64 sm:w-80 min-h-full ${hasPathname ? "bg-[#F8F6FF] text-[#535353]" : "bg-[#0D1140] text-white"} text-sm sm:text-lg`}
+          >
             {/* Close button inside menu */}
             <div className="flex justify-end mb-8">
               <label
                 htmlFor="mobile-drawer"
-                className="btn btn-ghost hover:bg-white/30 btn-circle text-white"
+                className={`btn btn-ghost ${hasPathname ? "border-0 hover:bg-[#535353]/30 text-[#535353]" : "hover:bg-white/30 text-white"} btn-circle`}
               >
                 ✕
               </label>
@@ -120,7 +142,13 @@ function Navbar() {
 
             {pages.map((page) => (
               <li key={page.name} className="border-b border-white/10">
-                <Link className="py-4" href={page.href} onClick={closeDrawer}>
+                <Link
+                  className={`py-4 rounded-lg transition-colors duration-200 ${
+                    hasPathname ? "hover:bg-[#535353]/10" : "hover:bg-white/10"
+                  }`}
+                  href={page.href}
+                  onClick={closeDrawer}
+                >
                   {page.name}
                 </Link>
               </li>
@@ -128,7 +156,11 @@ function Navbar() {
 
             {/* Action buttons inside mobile menu */}
             <div className="mt-8 flex flex-col gap-4">
-              <SecondaryLinkButton href="/" onClick={closeDrawer}>
+              <SecondaryLinkButton
+                variant={hasPathname}
+                href="/"
+                onClick={closeDrawer}
+              >
                 Request Demo
               </SecondaryLinkButton>
               <PrimaryLinkButton href="/" onClick={closeDrawer}>
