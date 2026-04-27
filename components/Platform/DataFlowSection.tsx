@@ -1,4 +1,5 @@
 import { Layers, Zap, Database, Globe, Lock } from "lucide-react";
+import PillSectionBadge from "../ui/PillSectionBadge";
 
 const steps = [
   {
@@ -74,10 +75,8 @@ const DataFlowSection = () => {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-16 md:mb-20">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4 border border-primary/20">
-            Architecture
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+          <PillSectionBadge text="Architecture" size={15.68} />
+          <h2 className="text-3xl mt-5 md:text-4xl lg:text-[52.24px] font-bold text-foreground">
             How data flows through CEHR
           </h2>
         </div>
@@ -90,13 +89,16 @@ const DataFlowSection = () => {
                 <div
                   className={`w-12 h-12 md:w-14 md:h-14 rounded-full ${step.bgGlow} ${step.ringColor} border-2 flex items-center justify-center`}
                 >
-                  <step.icon size={22} className={step.iconColor} />
+                  <step.icon
+                    size={26.872827529907227}
+                    className={step.iconColor}
+                  />
                 </div>
                 <div className="text-center">
-                  <div className="text-foreground font-semibold text-xs md:text-[15px] leading-tight">
+                  <div className="text-foreground font-semibold text-xs md:text-[15px] lg:text-[15.68px] leading-tight">
                     {step.label}
                   </div>
-                  <div className="text-[#94A3B8] text-[10px] md:text-xs mt-1">
+                  <div className="text-[#94A3B8] text-[10px] md:text-xs lg:text-[13.44px] mt-1">
                     {step.sub}
                   </div>
                 </div>

@@ -12,10 +12,10 @@ const CTASection = () => {
       </div>
       <div className="container mx-auto px-4 text-center relative z-10">
         <div>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4">
+          <h2 className="text-3xl md:text-5xl lg:text-[62.18px] font-bold text-white mb-4">
             Ready to integrate with CEHR?
           </h2>
-          <p className="text-white/70 max-w-lg mx-auto mb-8 text-sm">
+          <p className="text-white/70 max-w-240 mx-auto mb-8 text-sm lg:text-[21.32px] ">
             Join 200+ facilities already connected. Our integration team will
             guide you from onboarding to go-live.
           </p>

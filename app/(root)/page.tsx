@@ -47,7 +47,7 @@ function Header() {
 
   return (
     <header className="bg-[#0D1140] w-full">
-      <div className="hero w-full mt-15 max-w-304 mx-auto overflow-hidden relative">
+      <div className="hero w-full pt-15 max-w-304 mx-auto overflow-hidden relative">
         {/* Image Container - Positioned on hero div for right edge alignment */}
         <div className="hidden lg:flex absolute inset-0 left-auto -right-[8%] items-end justify-end">
           <div className="absolute inset-0 pointer-events-none w-[40%] h-full bg-linear-to-br from-blue-400/20 to-purple-400/20 rounded-full blur-3xl"></div>

@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import PrimaryLinkButton from "../ui/PrimaryLinkButton";
 import SecondaryLinkButton from "../ui/SecondaryLinkButton";
+import PillSectionBadge from "../ui/PillSectionBadge";
 
 const stats = [
   { label: "API STANDARDS", value: "HL7 FHIR R4" },
@@ -17,19 +18,17 @@ const HeroSection = () => {
       {/* Background glow */}
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-150 h-100 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="container mx-auto px-4 text-center relative z-10">
+      <div className="max-w-304 mx-auto px-4 text-center relative z-10">
         <div>
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#1A56FF]/10 text-[#1A56FF] text-xs font-semibold mb-6 border border-primary/30">
-            The Platform
-          </span>
+          <PillSectionBadge text="The Platform" size={18.66} />
 
-          <h1 className="text-4xl text-[#353535] md:text-6xl font-extrabold leading-tight mb-6">
+          <h1 className="text-4xl text-[#353535] md:text-6xl lg:text-[93.27px] font-extrabold leading-tight mb-6">
             Infrastructure for a
             <br />
             <span className="text-[#1A56FF]">Healthier Nigeria</span>
           </h1>
 
-          <p className="text-[#4A5360] max-w-2xl mx-auto text-base md:text-lg mb-8 leading-relaxed">
+          <p className="text-[#4A5360] max-w-4xl mx-auto text-base md:text-lg lg:text-[23.99px] mb-8 leading-relaxed">
             CEHR is built on three interlocking pillars — a Health Information
             Exchange, a National Digital Health System, and a secure
             NIN-enriched identity layer — forming the most comprehensive health
@@ -56,14 +55,14 @@ const HeroSection = () => {
       </div>
 
       {/* Stats bar */}
-      <div className="bg-[#080D30]  backdrop-blur">
+      <div className="bg-[#080D30] backdrop-blur">
         <div className=" mx-auto px-4 py-5 grid grid-cols-3 md:grid-cols-6 gap-4">
           {stats.map((stat) => (
             <div key={stat.label} className="text-center">
-              <div className="text-[#94A3B8] text-[10px] uppercase tracking-wider mt-1">
+              <div className="text-[#94A3B8] text-[10px] lg:text-[15.99px] uppercase tracking-wider mt-1">
                 {stat.label}
               </div>
-              <div className="text-foreground font-bold text-sm">
+              <div className="text-foreground font-semibold text-sm lg:text-[18.66px]">
                 {stat.value}
               </div>
             </div>

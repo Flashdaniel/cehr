@@ -1,5 +1,6 @@
 import { Shield, Lock, Server, Activity, CodeXml } from "lucide-react";
 import Image from "next/image";
+import PillSectionBadge from "../ui/PillSectionBadge";
 
 const features = [
   {
@@ -30,15 +31,14 @@ const SecuritySection = () => {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4 border border-primary/20">
-              Security & Compliance
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-[#1E293B] mb-4">
+            <PillSectionBadge text="Security & Compliance" size={16.26} />
+
+            <h2 className="text-3xl mt-5 md:text-4xl lg:text-[46.44px] font-bold text-[#1E293B] mb-4">
               Enterprise-grade
               <br />
               security at every layer
             </h2>
-            <p className="text-[#45556C] text-sm leading-relaxed mb-8">
+            <p className="text-[#45556C] text-sm lg:text-[18.58px] leading-relaxed mb-8">
               CEHR meets Nigeria&#39;s NDPR requirements and aligns with
               international healthcare data standards including HIPAA and ISO
               27001. Patient data is encrypted at rest and in transit, with full
@@ -49,11 +49,13 @@ const SecuritySection = () => {
               {features.map((feature) => (
                 <div key={feature.text} className="flex items-center gap-3">
                   <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center bg-[#1A56FF]/15 text-[#1A56FF]`}
+                    className={`w-fit p-3 rounded-full flex items-center justify-center bg-[#1A56FF]/15 text-[#1A56FF]`}
                   >
-                    <feature.icon size={16} />
+                    <feature.icon size={18.577655792236328} />
                   </div>
-                  <span className="text-[#45556C] text-sm">{feature.text}</span>
+                  <span className="text-[#45556C] text-sm lg:text-[16.26px]">
+                    {feature.text}
+                  </span>
                 </div>
               ))}
             </div>

@@ -1,5 +1,6 @@
 import { ibmPlexMono } from "@/fonts/fonts";
 import Image from "next/image";
+import PillSectionBadge from "../ui/PillSectionBadge";
 
 const stats = [
   {
@@ -45,10 +46,8 @@ const IntegrationSection = () => {
     <section className="py-20 md:py-28 bg-[#0D1140]">
       <div className="container mx-auto px-4">
         <div className="text-center mb-14">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4 border border-primary/20">
-            Integrations
-          </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-foreground">
+          <PillSectionBadge text="Three Pillars" size={16.16} />
+          <h2 className="text-3xl mt-5 md:text-4xl lg:text-[53.86px] font-extrabold text-foreground">
             Connected across Nigeria&#39;s health ecosystem
           </h2>
         </div>
@@ -67,11 +66,13 @@ const IntegrationSection = () => {
                 className=" mx-auto mb-3"
               />
               <div
-                className={`${ibmPlexMono.className} antialiased text-2xl font-bold text-white`}
+                className={`${ibmPlexMono.className} antialiased text-2xl lg:text-[34.63px] font-bold text-white`}
               >
                 {stat.value}
               </div>
-              <div className="text-[#94A3B8] text-xs mt-1">{stat.label}</div>
+              <div className="text-[#94A3B8] text-xs lg:text-[16.16px] mt-1">
+                {stat.label}
+              </div>
             </div>
           ))}
         </div>

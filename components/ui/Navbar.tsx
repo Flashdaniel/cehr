@@ -15,7 +15,7 @@ const pages: Pages[] = [
   { name: "Platform", href: "/platform" },
   { name: "For Providers", href: "/" },
   { name: "For Patients", href: "/" },
-  { name: "Public Health", href: "/" },
+  { name: "Public Health", href: "/public-health" },
   { name: "About", href: "/" },
 ];
 
@@ -80,11 +80,10 @@ function Navbar() {
                 {pages.map((page) => (
                   <li key={page.name}>
                     <Link
-                      className={`text-[16px] rounded-lg transition-colors duration-200 ${
-                        hasPathname
+                      className={`text-[16px] rounded-lg transition-colors duration-200 ${hasPathname
                           ? "hover:bg-[#535353]/10"
                           : "hover:bg-white/10"
-                      }`}
+                        }`}
                       href={page.href}
                     >
                       {page.name}
@@ -143,9 +142,8 @@ function Navbar() {
             {pages.map((page) => (
               <li key={page.name} className="border-b border-white/10">
                 <Link
-                  className={`py-4 rounded-lg transition-colors duration-200 ${
-                    hasPathname ? "hover:bg-[#535353]/10" : "hover:bg-white/10"
-                  }`}
+                  className={`py-4 rounded-lg transition-colors duration-200 ${hasPathname ? "hover:bg-[#535353]/10" : "hover:bg-white/10"
+                    }`}
                   href={page.href}
                   onClick={closeDrawer}
                 >

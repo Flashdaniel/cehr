@@ -1,5 +1,6 @@
-import { Database, Shield, Network, CheckCircle } from "lucide-react";
+import { Database, Shield, Network, CheckCircle2 } from "lucide-react";
 import { ibmPlexMono } from "@/fonts/fonts";
+import PillSectionBadge from "../ui/PillSectionBadge";
 
 const pillars = [
   {
@@ -60,10 +61,8 @@ const PillarsSection = () => {
     <section className="bg-[#0D1140] py-20 md:py-28">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4 border border-primary/20">
-            Three Pillars
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-section-light-foreground">
+          <PillSectionBadge text="Three Pillars" size={16.28} />
+          <h2 className="text-3xl md:text-4xl mt-5 lg:text-[54.25px] font-bold text-section-light-foreground">
             How the platform is structured
           </h2>
         </div>
@@ -78,7 +77,7 @@ const PillarsSection = () => {
                 <div>
                   <div>
                     <span
-                      className={`${ibmPlexMono.className} antialiased text-[10px] font-normal uppercase ${pillar.iconColor}`}
+                      className={`${ibmPlexMono.className} antialiased text-[10px] lg:text-[13.95px] font-normal uppercase ${pillar.iconColor}`}
                     >
                       Pillar 0{i + 1}
                     </span>
@@ -91,11 +90,11 @@ const PillarsSection = () => {
                     </span>
                   </div>
                   <h3
-                    className={`text-xl font-bold text-white ${pillar.title.split(" ").includes("(NDHIS)") && "md:max-w-xs"} mb-3`}
+                    className={`text-xl lg:text-[27.91px] font-bold text-white ${pillar.title.split(" ").includes("(NDHIS)") && "md:max-w-sm"} mb-3`}
                   >
                     {pillar.title}
                   </h3>
-                  <p className="text-[#94A3B8] max-w-md text-sm leading-relaxed">
+                  <p className="text-[#94A3B8] max-w-[565.13px] text-sm lg:text-[18.61px] leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
@@ -103,10 +102,10 @@ const PillarsSection = () => {
                   {pillar.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start max-w-55 gap-2 text-sm text-muted-foreground"
+                      className="flex items-start max-w-65 gap-2 text-sm lg:text-[16.28px] text-muted-foreground"
                     >
-                      <CheckCircle
-                        size={14}
+                      <CheckCircle2
+                        size={23.25643539428711}
                         className={`${pillar.iconColor} mt-0.5 shrink-0`}
                       />
                       <span className="text-[#CBD5E1]">{feature}</span>
