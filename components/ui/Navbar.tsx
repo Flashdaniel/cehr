@@ -16,13 +16,13 @@ const pages: Pages[] = [
   { name: "For Providers", href: "/" },
   { name: "For Patients", href: "/patients" },
   { name: "Public Health", href: "/public-health" },
-  { name: "About", href: "/" },
+  { name: "About", href: "/about-us" },
 ];
 
 function Navbar() {
   const pathname = usePathname();
 
-  const hasPathname = ["/platform"].includes(pathname);
+  const hasPathname = ["/platform", "/about-us"].includes(pathname);
 
   // Function to close drawer when a link is clicked
   const closeDrawer = () => {

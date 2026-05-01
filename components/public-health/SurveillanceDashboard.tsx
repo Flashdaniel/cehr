@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   Activity,
   Globe,
+  Zap,
 } from "lucide-react";
 import PillSectionBadge from "../ui/PillSectionBadge";
 import { ibmPlexMono } from "@/fonts/fonts";
@@ -46,7 +47,7 @@ const stats = [
     label: "Facilities Online",
     value: "1,189",
     color: "text-[#8B5CF6]",
-    icon: <Activity size={19.475372314453125} className="text-[#8B5CF6]" />,
+    icon: <Zap size={19.475372314453125} className="text-[#8B5CF6]" />,
   },
 ];
 
